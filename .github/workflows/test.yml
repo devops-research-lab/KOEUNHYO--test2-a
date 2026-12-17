@@ -1,24 +1,30 @@
 name: Collect todos
-on:
-  schedule:
-    - cron: "*/5 * * * *"
-  push:
-  workflow_dispatch:
-
 jobs:
   collect:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: |
-          minute=$(date +%M)
-          ID=$((10#$minute + 1))
-          mkdir -p tmp
-          curl -s "https://jsonplaceholder.typicode.com/todos/$ID" -o tmp/test.json
-      - name: Commit & push
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add tmp/test.json
-          git commit -m "Update test.json (ID=$ID) [skip ci]" || echo "no changes"
-          git push
+    - uses: actions/checkout@v4
+    - run: 'minute=$(date +%M)
+
+        ID=$((10#$minute + 1))
+
+        mkdir -p tmp
+
+        curl -s "https://jsonplaceholder.typicode.com/todos/$ID" -o tmp/test.json
+
+        '
+    - name: Commit & push
+      run: 'git config user.name "github-actions[bot]"
+
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+
+        git add tmp/test.json
+
+        git commit -m "Update test.json (ID=$ID) [skip ci]" || echo "no changes"
+
+        git push'
+'on':
+  schedule:
+  - cron: '*/5 * * * *'
+  push: null
+  workflow_dispatch: null
